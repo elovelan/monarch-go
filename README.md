@@ -138,17 +138,6 @@ accounts, err := client.Accounts.List(ctx)
 // Get account details
 account, err := client.Accounts.Get(ctx, "account-id")
 
-// Debt-paydown fields (nil when Monarch has no value). APR is a percentage (e.g. 24.99).
-fmt.Printf("APR=%v limit=%v min=%v planned=%v\n", account.APR, account.Limit, account.MinimumPayment, account.PlannedPayment)
-
-apr, limit, minPay, planned := 24.99, 15000.0, 35.0, 200.0
-account, err = client.Accounts.Update(ctx, "account-id", &monarch.UpdateAccountParams{
-    APR:            &apr,
-    Limit:          &limit,
-    MinimumPayment: &minPay,
-    PlannedPayment: &planned,
-})
-
 // Create manual account
 account, err := client.Accounts.Create(ctx, &monarch.CreateAccountParams{
     Type:           monarch.AccountTypeCredit,
