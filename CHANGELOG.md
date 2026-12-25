@@ -8,9 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- Account read (`Accounts.List` / `Accounts.Get`) and write (`Accounts.Update`) now include
-  debt-paydown fields: `APR`, `Limit`, `MinimumPayment`, and `PlannedPayment`.
-  `APR` is the percentage Monarch stores (e.g. 24.99), not a 0–1 decimal.
+- `Account.APR`, `Limit`, `MinimumPayment`, and `PlannedPayment` on `Accounts.List` / `Accounts.Get` and `Accounts.Update`.
 
 ## [2.4.0] - 2026-12-16
 
