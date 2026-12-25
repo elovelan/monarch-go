@@ -227,6 +227,73 @@ func TestAccountService_Create(t *testing.T) {
 	mockTransport.AssertExpectations(t)
 }
 
+func TestAccountService_List_WithDebtFields(t *testing.T) {
+	mockTransport := new(MockTransport)
+	client := &Client{
+		transport:   mockTransport,
+		queryLoader: graphql.NewQueryLoader(),
+		options:     &ClientOptions{},
+		baseURL:     "https://api.test.com",
+	}
+	client.initServices()
+
+	mockResponse := `{
+		"accounts": [
+			{
+				"id": "acc-card",
+				"displayName": "Visa",
+				"currentBalance": -1250.50,
+				"apr": 24.99,
+				"limit": 15000,
+				"minimumPayment": 35,
+				"plannedPayment": 200
+			},
+			{
+				"id": "acc-checking",
+				"displayName": "Checking",
+				"currentBalance": 4000,
+				"apr": null,
+				"limit": null,
+				"minimumPayment": null,
+				"plannedPayment": null
+			}
+		]
+	}`
+
+	mockTransport.On(
+		"Execute",
+		mock.Anything,
+		mock.MatchedBy(func(q string) bool {
+			return strings.Contains(q, "apr") &&
+				strings.Contains(q, "limit") &&
+				strings.Contains(q, "minimumPayment") &&
+				strings.Contains(q, "plannedPayment")
+		}),
+		mock.Anything,
+		mock.Anything,
+	).Return(mockResponse, nil)
+
+	accounts, err := client.Accounts.List(context.Background())
+	require.NoError(t, err)
+	require.Len(t, accounts, 2)
+
+	require.NotNil(t, accounts[0].APR)
+	assert.Equal(t, 24.99, *accounts[0].APR)
+	require.NotNil(t, accounts[0].Limit)
+	assert.Equal(t, 15000.0, *accounts[0].Limit)
+	require.NotNil(t, accounts[0].MinimumPayment)
+	assert.Equal(t, 35.0, *accounts[0].MinimumPayment)
+	require.NotNil(t, accounts[0].PlannedPayment)
+	assert.Equal(t, 200.0, *accounts[0].PlannedPayment)
+
+	assert.Nil(t, accounts[1].APR)
+	assert.Nil(t, accounts[1].Limit)
+	assert.Nil(t, accounts[1].MinimumPayment)
+	assert.Nil(t, accounts[1].PlannedPayment)
+
+	mockTransport.AssertExpectations(t)
+}
+
 func TestAccountService_Update(t *testing.T) {
 	// Setup
 	mockTransport := new(MockTransport)
@@ -280,6 +347,70 @@ func TestAccountService_Update(t *testing.T) {
 	assert.Equal(t, "Updated Name", account.DisplayName)
 	assert.Equal(t, 2000.00, account.CurrentBalance)
 	assert.False(t, account.IncludeInNetWorth)
+
+	mockTransport.AssertExpectations(t)
+}
+
+func TestAccountService_Update_WithDebtFields(t *testing.T) {
+	mockTransport := new(MockTransport)
+	client := &Client{
+		transport:   mockTransport,
+		queryLoader: graphql.NewQueryLoader(),
+		options:     &ClientOptions{},
+		baseURL:     "https://api.test.com",
+	}
+	service := &accountService{client: client}
+
+	mockResponse := `{
+		"updateAccount": {
+			"account": {
+				"id": "acc-123",
+				"displayName": "Visa",
+				"apr": 19.99,
+				"limit": 12000,
+				"minimumPayment": 40,
+				"plannedPayment": 250
+			},
+			"errors": []
+		}
+	}`
+
+	apr, limit, minPay, planned := 19.99, 12000.0, 40.0, 250.0
+	mockTransport.On("Execute",
+		mock.Anything,
+		mock.MatchedBy(func(q string) bool {
+			return strings.Contains(q, "apr") &&
+				strings.Contains(q, "limit") &&
+				strings.Contains(q, "minimumPayment") &&
+				strings.Contains(q, "plannedPayment")
+		}),
+		mock.MatchedBy(func(v map[string]interface{}) bool {
+			input, ok := v["input"].(map[string]interface{})
+			return ok &&
+				input["id"] == "acc-123" &&
+				input["apr"] == 19.99 &&
+				input["limit"] == 12000.0 &&
+				input["minimumPayment"] == 40.0 &&
+				input["plannedPayment"] == 250.0
+		}),
+		mock.Anything,
+	).Return(mockResponse, nil)
+
+	account, err := service.Update(context.Background(), "acc-123", &UpdateAccountParams{
+		APR:            &apr,
+		Limit:          &limit,
+		MinimumPayment: &minPay,
+		PlannedPayment: &planned,
+	})
+	require.NoError(t, err)
+	require.NotNil(t, account.APR)
+	assert.Equal(t, 19.99, *account.APR)
+	require.NotNil(t, account.Limit)
+	assert.Equal(t, 12000.0, *account.Limit)
+	require.NotNil(t, account.MinimumPayment)
+	assert.Equal(t, 40.0, *account.MinimumPayment)
+	require.NotNil(t, account.PlannedPayment)
+	assert.Equal(t, 250.0, *account.PlannedPayment)
 
 	mockTransport.AssertExpectations(t)
 }

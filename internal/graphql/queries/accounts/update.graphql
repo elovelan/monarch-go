@@ -7,6 +7,10 @@ mutation Common_UpdateAccount($input: UpdateAccountMutationInput!) {
       includeInNetWorth
       hideFromList
       hideTransactionsFromReports
+      apr
+      limit
+      minimumPayment
+      plannedPayment
     }
     errors {
       message
