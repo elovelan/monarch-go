@@ -42,6 +42,17 @@ type Account struct {
 	// summary fields (ID, Name, LogoURL, Color) are populated; use
 	// BusinessEntities.Get for full entity metadata.
 	BusinessEntity *BusinessEntity `json:"businessEntity,omitempty"`
+	// APR is the account's annual percentage rate as Monarch stores it (e.g. 24.99
+	// for 24.99%). Nil when Monarch has no rate. Distinct from interestRate on
+	// some loan accounts.
+	APR *float64 `json:"apr,omitempty"`
+	// Limit is the credit limit, when set.
+	Limit *float64 `json:"limit,omitempty"`
+	// MinimumPayment is the account's minimum payment, when set.
+	MinimumPayment *float64 `json:"minimumPayment,omitempty"`
+	// PlannedPayment is the planned monthly payment used by Monarch's debt
+	// paydown, when set.
+	PlannedPayment *float64 `json:"plannedPayment,omitempty"`
 }
 
 // UnmarshalJSON implements json.Unmarshaler for Account so DeactivatedAt accepts
@@ -447,6 +458,14 @@ type UpdateAccountParams struct {
 	HideFromList                *bool    `json:"hideFromList,omitempty"`
 	HideTransactionsFromReports *bool    `json:"hideTransactionsFromReports,omitempty"`
 	CurrentBalance              *float64 `json:"currentBalance,omitempty"`
+	// APR is the account's annual percentage rate as Monarch stores it (e.g. 24.99).
+	APR *float64 `json:"apr,omitempty"`
+	// Limit is the credit limit.
+	Limit *float64 `json:"limit,omitempty"`
+	// MinimumPayment is the account's minimum payment.
+	MinimumPayment *float64 `json:"minimumPayment,omitempty"`
+	// PlannedPayment is the planned monthly payment for debt paydown.
+	PlannedPayment *float64 `json:"plannedPayment,omitempty"`
 }
 
 // CreateTransactionParams for creating transactions

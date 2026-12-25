@@ -170,6 +170,18 @@ func (s *accountService) Update(ctx context.Context, accountID string, params *U
 	if params.HideTransactionsFromReports != nil {
 		input["hideTransactionsFromReports"] = *params.HideTransactionsFromReports
 	}
+	if params.APR != nil {
+		input["apr"] = *params.APR
+	}
+	if params.Limit != nil {
+		input["limit"] = *params.Limit
+	}
+	if params.MinimumPayment != nil {
+		input["minimumPayment"] = *params.MinimumPayment
+	}
+	if params.PlannedPayment != nil {
+		input["plannedPayment"] = *params.PlannedPayment
+	}
 
 	variables := map[string]interface{}{
 		"input": input,
