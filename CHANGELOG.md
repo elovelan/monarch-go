@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- `Account.APR`, `Limit`, `MinimumPayment`, and `PlannedPayment` on `Accounts.List` / `Accounts.Get` and `Accounts.Update`.
+- `Account.APR`, `Limit`, `MinimumPayment`, `PlannedPayment`, and `InterestRate` on `Accounts.List` / `Accounts.Get` and `Accounts.Update`.
 
 ## [2.4.0] - 2026-12-16
 

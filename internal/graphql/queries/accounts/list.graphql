@@ -61,6 +61,7 @@ query GetAccounts {
     limit
     minimumPayment
     plannedPayment
+    interestRate
   }
   householdPreferences {
     id

@@ -182,6 +182,9 @@ func (s *accountService) Update(ctx context.Context, accountID string, params *U
 	if params.PlannedPayment != nil {
 		input["plannedPayment"] = *params.PlannedPayment
 	}
+	if params.InterestRate != nil {
+		input["interestRate"] = *params.InterestRate
+	}
 
 	variables := map[string]interface{}{
 		"input": input,

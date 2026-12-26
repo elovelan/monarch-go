@@ -11,6 +11,7 @@ mutation Common_UpdateAccount($input: UpdateAccountMutationInput!) {
       limit
       minimumPayment
       plannedPayment
+      interestRate
     }
     errors {
       message
