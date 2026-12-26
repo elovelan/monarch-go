@@ -42,6 +42,13 @@ type Account struct {
 	// summary fields (ID, Name, LogoURL, Color) are populated; use
 	// BusinessEntities.Get for full entity metadata.
 	BusinessEntity *BusinessEntity `json:"businessEntity,omitempty"`
+	// APR is percentage points (e.g. 24.99), not a 0–1 decimal.
+	APR            *float64 `json:"apr,omitempty"`
+	Limit          *float64 `json:"limit,omitempty"`
+	MinimumPayment *float64 `json:"minimumPayment,omitempty"`
+	PlannedPayment *float64 `json:"plannedPayment,omitempty"`
+	// InterestRate is percentage points (e.g. 4.5); Monarch's UI labels this APY.
+	InterestRate *float64 `json:"interestRate,omitempty"`
 }
 
 // UnmarshalJSON implements json.Unmarshaler for Account so DeactivatedAt accepts
@@ -447,6 +454,13 @@ type UpdateAccountParams struct {
 	HideFromList                *bool    `json:"hideFromList,omitempty"`
 	HideTransactionsFromReports *bool    `json:"hideTransactionsFromReports,omitempty"`
 	CurrentBalance              *float64 `json:"currentBalance,omitempty"`
+	// APR is percentage points (e.g. 24.99), not a 0–1 decimal.
+	APR            *float64 `json:"apr,omitempty"`
+	Limit          *float64 `json:"limit,omitempty"`
+	MinimumPayment *float64 `json:"minimumPayment,omitempty"`
+	PlannedPayment *float64 `json:"plannedPayment,omitempty"`
+	// InterestRate is percentage points (e.g. 4.5); Monarch's UI labels this APY.
+	InterestRate *float64 `json:"interestRate,omitempty"`
 }
 
 // CreateTransactionParams for creating transactions

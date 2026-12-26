@@ -57,6 +57,11 @@ query GetAccounts {
       logoUrl
       color
     }
+    apr
+    limit
+    minimumPayment
+    plannedPayment
+    interestRate
   }
   householdPreferences {
     id
